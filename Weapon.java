@@ -11,9 +11,9 @@ public abstract class Weapon extends Item {
     private static final double MAX_MULT = 2.25; // 225%
     private static final double criticalMulti = 2.5; // 15 -> 37
 
-    public Weapon(String id, String name, int StackMax, int damageBase, int damageVariance, int hitChance,
-            int criticalChance, int upgrade) {
-        super(id, name, StackMax);
+    public Weapon(String id, String name, int StackMax, boolean consumables, boolean crafitables, String efeito,
+            int damageBase, int damageVariance, int hitChance, int criticalChance, int upgrade) {
+        super(id, name, StackMax, consumables, crafitables, efeito);
         this.damageBase = damageBase;
         this.damageVariance = damageVariance;
         this.hitChance = hitChance;
@@ -52,12 +52,29 @@ public abstract class Weapon extends Item {
         return damageVariance;
     }
 
-    public abstract boolean haveskill();
+    public abstract boolean Haveskill();
+
+    public abstract void IsConsumables();
+
+    public abstract void IsCrafitables();
+
+    public abstract void HavesEffect();
 
     @Override
 
     public void getinformencion() {
         IO.println(getName());
-        IO.println(getStackMax());
+        if (StackMax > 1) {
+            IO.println(getStackMax());
+        }
+        if (consumables) {
+            IO.println(isConsumables());
+        }
+        if (crafitables) {
+            IO.println(isCrafitables());
+        }
+        if (efeito != null && !efeito.isBlank()) {
+            IO.println(getEfeito());
+        }
     }
 }

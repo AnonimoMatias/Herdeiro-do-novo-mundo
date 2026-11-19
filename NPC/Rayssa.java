@@ -1,8 +1,12 @@
-public class Yaro implements HabitanteNPC {
+package NPC;
+
+import Interface.HabitanteNPC;
+
+public class Rayssa implements HabitanteNPC {
     private boolean dialogosObrig = false;
     private int dialogo = 0;
 
-    public Yaro(boolean dialogosObrig, int dialogo) {
+    public Rayssa(boolean dialogosObrig, int dialogo) {
         this.dialogosObrig = dialogosObrig;
         this.dialogo = dialogo;
     }

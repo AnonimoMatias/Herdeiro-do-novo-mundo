@@ -1,4 +1,4 @@
-public class PocaoCura extends Consumables {
+public class PocaoCura extends Item {
     private int cura = 25;
 
     public PocaoCura(String id, String name, int StackMax, boolean consumables, boolean crafitables, String efeito,
@@ -9,9 +9,17 @@ public class PocaoCura extends Consumables {
 
     public void getinformencion() {
         IO.println(getName());
-        IO.println(getStackMax());
+        if (StackMax > 1) {
+            IO.println(getStackMax());
+        }
         if (consumables) {
             IO.println(isConsumables());
+        }
+        if (crafitables) {
+            IO.println(isCrafitables());
+        }
+        if (efeito != null && !efeito.isBlank()) {
+            IO.println(getEfeito());
         }
     }
 
