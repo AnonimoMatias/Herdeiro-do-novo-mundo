@@ -2,7 +2,6 @@ import java.util.Random;
 
 public abstract class Weapon extends Item {
     private int damageBase;
-    private int damageVariance;
     private int hitChance;
     private int criticalChance;
     protected int upgrade;
@@ -11,11 +10,9 @@ public abstract class Weapon extends Item {
     private static final double MAX_MULT = 2.25; // 225%
     private static final double criticalMulti = 2.5; // 15 -> 37
 
-    public Weapon(String id, String name, int StackMax, boolean consumables, boolean crafitables, String efeito,
-            int damageBase, int damageVariance, int hitChance, int criticalChance, int upgrade) {
-        super(id, name, StackMax, consumables, crafitables, efeito);
+    public Weapon(String id, String name, int StackMax, boolean consumables, boolean crafitables, String efeito, int damageBase, int hitChance, int criticalChance, int upgrade) {
+        super(id, name, 1, consumables, crafitables, efeito);
         this.damageBase = damageBase;
-        this.damageVariance = damageVariance;
         this.hitChance = hitChance;
         this.criticalChance = criticalChance;
         this.upgrade = upgrade;
@@ -27,54 +24,41 @@ public abstract class Weapon extends Item {
     }
 
     public int ataque() {
-        int min;
-        int max;
-        int n = (int) (Math.random() * 2);
-        if (n == 0) {
-            min = (int) (damageBase * MIN_MULT);
-            this.damageVariance = min;
-            return 0;
-        }
-        if (n == 1) {
-            max = (int) (damageBase * MAX_MULT);
-            this.damageVariance = max;
-            return 1;
-        }
-        if (random.nextInt(100) >= hitChance) {
-            return 0;
-        }
-
-        if (random.nextInt(100) > getcriticalChanceTotal(criticalChance)) {
-            return (int) (damageVariance * criticalMulti);
-
-        }
-
-        return damageVariance;
+    if (random.nextInt(100) >= hitChance) {
+        return 0; // errou
     }
+
+    double mult = MIN_MULT + random.nextDouble() * (MAX_MULT - MIN_MULT);
+    int dano = (int) (damageBase * mult);
+
+    if (random.nextInt(100) < getcriticalChanceTotal(0)) {
+        dano = (int) (dano * criticalMulti); // crítico
+    }
+    return dano;
+}
 
     public abstract boolean Haveskill();
 
-    public abstract void IsConsumables();
+    public abstract boolean IsConsumables();
 
-    public abstract void IsCrafitables();
+    public abstract boolean IsCrafitables();
 
-    public abstract void HavesEffect();
+    public abstract boolean HavesEffect();
 
     @Override
-
     public void getinformencion() {
         IO.println(getName());
         if (StackMax > 1) {
-            IO.println(getStackMax());
+            IO.println("Pilha máxima: " + getStackMax());
         }
         if (consumables) {
-            IO.println(isConsumables());
+            IO.println("Consumível");
         }
         if (crafitables) {
-            IO.println(isCrafitables());
+            IO.println("Craftável");
         }
         if (efeito != null && !efeito.isBlank()) {
-            IO.println(getEfeito());
+            IO.println("Efeito: " + getEfeito());
         }
     }
 }

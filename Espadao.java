@@ -1,60 +1,88 @@
 public class Espadao extends Weapon {
     private String skillName = "Ábobora Voadora";
+    private String effect = "Causa dano em área e atordoa inimigos por 2 turnos";
 
     public Espadao(String id, String name, int StackMax, boolean consumables, boolean crafitables, String efeito,
-            int damageBase, int damageVariance, int hitChance, int criticalChance, boolean hasSkill, int upgrade,
-            String skillName) {
-        super(id, name, StackMax, consumables, crafitables, efeito, damageBase, damageVariance, hitChance,
+            int damageBase, int hitChance, int criticalChance, boolean hasSkill, int upgrade,
+            String skillName, String effect) {
+        super(id, name, 1, false, crafitables, efeito, damageBase, hitChance,
                 criticalChance, upgrade);
         this.skillName = skillName;
-    }
-
-    public void getinformencion() {
-        IO.println(getName());
-        if (StackMax > 1) {
-            IO.println(getStackMax());
-        }
-        if (consumables) {
-            IO.println(isConsumables());
-        }
-        if (crafitables) {
-            IO.println(isCrafitables());
-        }
-        if (efeito != null && !efeito.isBlank()) {
-            IO.println(getEfeito());
-        }
-        if (Haveskill()) {
-            IO.println(getskillName());
-        }
+        this.effect = effect;
     }
 
     @Override
     public int usar() {
-        return ataque();
+        int dano = ataque();
+        if (dano == 0) {
+            IO.println("Você errou!");
+        } else {
+            IO.println("Você causou " + dano + " de dano!");
+        }
+
+        return dano;   
     }
 
     @Override
     public boolean Haveskill() {
-        return skillName != null && !skillName.isBlank();
+        if (skillName != null && !skillName.isBlank()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean HavesEffect() {
+        if (effect != null && !effect.isBlank()) {
+            return true;
+        }
+        return false;
     }
 
     public String getskillName() {
         return skillName;
     }
 
-    @Override
-    public void IsConsumables() {
-        throw new UnsupportedOperationException("Unimplemented method 'IsConsumables'");
+    public String geteffect() {
+        return effect;
     }
 
     @Override
-    public void IsCrafitables() {
-        throw new UnsupportedOperationException("Unimplemented method 'IsCrafitables'");
+    public void getinformencion() {
+        super.getinformencion();
+        IO.println(getName());
+        if (StackMax > 1) {
+            IO.println("Pilha máxima: " + getStackMax());
+        }
+        if (consumables) {
+            IO.println("Consumível");
+        }
+        if (crafitables) {
+            IO.println("Craftável");
+        }
+        if (efeito != null && !efeito.isBlank()) {
+            IO.println("Efeito: " + getEfeito());
+        }
+        if (Haveskill()) {
+            IO.println("Habilidade: " + getskillName());
+        }
+        IO.println("Dano base: " + super.ataque());
     }
 
     @Override
-    public void HavesEffect() {
-        throw new UnsupportedOperationException("Unimplemented method 'HavesEffect'");
+    public boolean IsConsumables() {
+        return consumables;
     }
 
+    @Override
+    public boolean IsCrafitables() {
+        if (crafitables) {
+            crafitables = true;
+        } else {
+            crafitables = false;
+        }
+        return crafitables;
+    }
+
+    
 }
