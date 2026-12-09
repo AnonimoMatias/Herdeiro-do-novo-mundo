@@ -5,7 +5,7 @@ public class Espadao extends Weapon {
     public Espadao(String id, String name, int StackMax, boolean consumables, boolean crafitables, String efeito,
             int damageBase, int hitChance, int criticalChance, boolean hasSkill, int upgrade,
             String skillName, String effect) {
-        super(id, name, 1, false, crafitables, efeito, damageBase, hitChance,
+        super(id, name, 1, false, true, efeito, damageBase, hitChance,
                 criticalChance, upgrade);
         this.skillName = skillName;
         this.effect = effect;
@@ -76,11 +76,6 @@ public class Espadao extends Weapon {
 
     @Override
     public boolean IsCrafitables() {
-        if (crafitables) {
-            crafitables = true;
-        } else {
-            crafitables = false;
-        }
         return crafitables;
     }
 
